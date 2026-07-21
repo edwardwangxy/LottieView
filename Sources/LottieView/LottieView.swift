@@ -8,7 +8,6 @@
 import SwiftUI
 import Lottie
 
-@MainActor
 public struct LottieView: UIViewRepresentable {
     
     var name: String
@@ -28,7 +27,7 @@ public struct LottieView: UIViewRepresentable {
     public func makeUIView(context: UIViewRepresentableContext<LottieView>) -> UIView {
         let view = UIView()
 
-        animationView.animation = LottieAnimation.named(name)
+        animationView.animation = Animation.named(name)
         animationView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(animationView)
 
@@ -84,3 +83,4 @@ public extension LottieView {
         Coordinator(self)
     }
 }
+
