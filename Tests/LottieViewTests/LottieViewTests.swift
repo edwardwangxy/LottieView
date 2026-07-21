@@ -3,7 +3,20 @@ import SwiftUI
 import XCTest
 @testable import LottieView
 
+@MainActor
 final class LottieViewTests: XCTestCase {
+    func testConstructionCanHopFromDetachedTask() async {
+        let speed = await Task.detached {
+            await MainActor.run {
+                LottieView(name: "missing", play: .constant(false))
+                    .setSpeed(speed: 2)
+                    .animationView.animationSpeed
+            }
+        }.value
+
+        XCTAssertEqual(speed, 2)
+    }
+
     func testConfigurationModifiersReturnConfiguredValue() {
         let view = LottieView(name: "missing", play: .constant(false))
             .setContentMode(mode: .scaleAspectFit)
@@ -24,9 +37,4 @@ final class LottieViewTests: XCTestCase {
         XCTAssertEqual(view.makeCoordinator().parent.name, "missing")
     }
 
-    static var allTests = [
-        ("testConfigurationModifiersReturnConfiguredValue", testConfigurationModifiersReturnConfiguredValue),
-        ("testMissingLocalAnimationStartsEmpty", testMissingLocalAnimationStartsEmpty),
-        ("testCoordinatorRetainsConfiguredParent", testCoordinatorRetainsConfiguredParent),
-    ]
 }
